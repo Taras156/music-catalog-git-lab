@@ -1,0 +1,374 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Science+Gothic:wght@100..900&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f4f6f8;
+  font-family: "Roboto", sans-serif;
+  color: #222222;
+
+  min-height: 100vh;
+  /* Вертикальный Flex-контейнер для основных частей страницы */
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  width: 80%;
+  max-width: 900px;
+  min-width: 280px;
+  margin: 0 auto;
+  padding: 20px;
+
+  flex-grow: 1;    /* Занимаем свободное пространство */
+  flex-shrink: 1;  /* Разрешаем сжатие при нехватке места */
+  flex-basis: 0%;  /* Базовый размер для расчёта гибкости */
+}
+
+h1 {
+  font-family: "Oswald", sans-serif;
+  color: #1e3a5f;
+  font-size: 40px;
+  font-weight: 700;
+  text-align: center;
+
+}
+
+p {
+  line-height: 1.5;
+
+}
+
+a {
+  text-decoration: none;
+  color: darkblue;
+}
+
+table {
+  border: 2px solid black;
+  border-radius: 10px;
+}
+
+.description {
+  color: darkgreen;
+}
+
+header {
+  /* Тёмно-синий фон шапки сайта */
+  background-color: #1e3a5f;
+  height: 140px;
+  min-height: 120px;
+  max-height: 160px;
+  position: relative;
+
+}
+
+/* Белый заголовок на тёмном фоне шапки */
+header h1 {
+  color: #ffffff;
+}
+
+nav {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+
+  /* Создаём Flex-контейнер для ссылок навигации */
+  display: flex;
+
+  /* Располагаем ссылки горизонтально */
+  flex-direction: row;
+
+  /* Разрешаем перенос ссылок при нехватке места */
+  flex-wrap: wrap;
+
+  /* Выравниваем ссылки вдоль главной оси */
+  justify-content: flex-end;
+
+  /* Центрируем ссылки по поперечной оси */
+  align-items: center;
+
+  /* Промежуток между строками ссылок */
+  row-gap: 20px;
+
+  /* Промежуток между ссылками в строке */
+  column-gap: 20px;
+}
+
+.track-grid {
+  display: grid;
+
+  /* Явная сетка: два столбца равной ширины */
+  grid-template-columns: 1fr 1fr;
+
+  /* Явная сетка: две строки, высота зависит от содержимого */
+  grid-template-rows: auto auto;
+
+  /* Неявные строки создаются по мере необходимости */
+  grid-auto-rows: auto;
+  /* Размещаем карточки последовательно по строкам */
+  grid-auto-flow: row;
+
+  /* Промежуток между строками сетки */
+  row-gap: 20px;
+
+  /* Промежуток между столбцами сетки */
+  column-gap: 20px;
+
+  /* Центрируем карточки по горизонтали внутри ячеек */
+  justify-items: center;
+
+  /* Выравниваем карточки по верхнему краю ячеек */
+  align-items: start;
+}
+
+
+.track-grid > figure {
+  margin: 0;
+  min-width: 0;
+  text-align: center;
+}
+
+.track-grid > figure:first-child {
+  /* Карточка занимает доступную ширину ячейки */
+  width: 100%;
+
+  /* Ограничиваем максимальную ширину карточки */
+  max-width: 400px;
+
+  justify-self: stretch;
+  align-self: center;
+}
+
+
+figure img {
+  width: 200px;
+  max-width: 100%;
+  height: 200px;
+  object-fit: contain;
+  object-position: center center;
+}
+
+fieldset {
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="password"],
+input[type="email"],
+input[type="tel"] {
+  padding: 8px;
+  border: 1px solid #999999;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+button[type="submit"] {
+  background-color: #1e3a5f;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #315c8c;
+}
+
+button[type="submit"]:active {
+  background-color: #142a45;
+}
+
+button[type="submit"]:focus {
+  outline: 3px solid orange;
+  outline-offset: 3px;
+}
+
+input[type="radio"] {
+  margin-left: 6px;
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+footer {
+  /* Тёмно-синий фон и белый текст подвала */
+  background-color: #1e3a5f;
+  color: #ffffff;
+  padding: 15px 20px;
+  text-align: center;
+}
+
+/* Светлые ссылки в подвале страницы регистрации */
+footer a {
+  color: #dbeafe;
+}
+
+footer a:hover {
+  color: #fef3c7;
+  text-decoration: underline;
+}
+
+footer a:focus {
+  outline: 2px solid orange;
+  outline-offset: 3px;
+}
+
+nav a {
+  /* Светлый цвет ссылок на тёмном фоне */
+  color: #dbeafe;
+  /* Запрещаем растягивание ссылок */
+  flex-grow: 0;
+
+  /* Разрешаем сжатие ссылок при нехватке места */
+  flex-shrink: 1;
+
+  /* Базовый размер ссылки определяется автоматически */
+  flex-basis: auto;
+}
+
+nav a:hover {
+  color: #fef3c7;
+  text-decoration: underline;
+}
+
+nav a:active {
+  color: #86efac;
+}
+
+nav a:focus {
+  outline: 2px solid orange;
+  outline-offset: 3px;
+}
+
+input:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+input::placeholder {
+  color: #777777;
+  font-style: italic;
+}
+
+input[type="radio"]:checked {
+  accent-color: #1e3a5f;
+}
+
+input:checked + label {
+  color: red;
+  text-decoration: line-through;
+}
+
+::selection {
+  background-color: #1e3a5f;
+  color: white;
+}
+
+input:required {
+  background-color: #fff3cd;
+}
+
+.pseudo-list li:nth-child(odd) {
+  background-color: #dbeafe;
+}
+
+.pseudo-list li:nth-child(even) {
+  background-color: #fef3c7;
+}
+
+input[type="checkbox"]:checked + label {
+  font-weight: bold;
+}
+
+/* =========================================
+   АДАПТИВНАЯ ВЁРСТКА
+   ========================================= */
+
+/* Стили для экранов шириной 768px и меньше */
+@media screen and (max-width: 768px) {
+
+  /* Адаптация шапки сайта */
+  header {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 20px 10px;
+  }
+
+  /* Адаптация главного заголовка */
+  h1 {
+    font-size: 24px;
+    margin: 0;
+  }
+
+  /* Адаптация навигации */
+  nav {
+    position: static;
+    justify-content: center;
+    margin-top: 15px;
+    row-gap: 10px;
+    column-gap: 20px;
+  }
+
+  /* Адаптация Grid-сетки */
+  .track-grid {
+    /* Располагаем карточки в один столбец */
+    grid-template-columns: 1fr;
+
+    /* Убираем явно заданные строки */
+    grid-template-rows: none;
+
+    /* Создаём строки по мере необходимости */
+    grid-auto-rows: auto;
+  }
+
+  /* Адаптация музыкальных обложек */
+  figure img {
+    height: auto;
+  }
+
+  /* Контейнер для прокрутки таблицы */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Сохраняем читаемость столбцов таблицы */
+table {
+  min-width: 480px;
+}
+
+/* Адаптация групп полей формы */
+fieldset {
+  min-width: 0;
+  padding: 12px;
+}
+
+/* Адаптация полей ввода */
+input[type="text"],
+input[type="date"],
+input[type="password"],
+input[type="email"],
+input[type="tel"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 6px;
+}
+
+/* Кнопка регистрации на всю ширину */
+button[type="submit"] {
+  width: 100%;
+}
+
+}
